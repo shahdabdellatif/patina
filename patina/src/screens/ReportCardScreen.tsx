@@ -1,3 +1,4 @@
+import React from "react"
 import { RotateCcw, GraduationCap, Trophy, Zap } from "lucide-react"
 import { cream, pink, pinkDark, yellow, dark, medium, muted, white, goodGreen, badRed } from "../tokens"
 import { goldRushTasks } from "../data/goldRush"
