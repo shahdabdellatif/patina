@@ -19,8 +19,8 @@ function GameOverGuard({ children }: { children: React.ReactNode }) {
 
   return <>{children}</>
 }
-
 export default function App() {
+  
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-void flex justify-center">
