@@ -1,132 +1,129 @@
-import { useState, useRef, useEffect } from 'react'
-import { askMentor } from '../services/gemini'
-import type { Era } from '../types'
+import { useState, useRef, useEffect } from 'react';
+import { ChevronLeft, GraduationCap, Send } from 'lucide-react';
+import { cream, pink, pinkDark, yellow, yellowDark, dark, medium, white, goodGreen } from '../tokens';
+import { askMentor } from '../services/gemini';
 
-type Message = {
-  role: 'mentor' | 'user'
-  text: string
-}
+type Message = { from: 'mentor' | 'user'; text: string }
 
-type Props = {
-  era: Era
-  taskTitle: string
-}
-
-export default function MentorChat({ era, taskTitle }: Props) {
+const MentorScreen = ({ onBack }: { onBack: () => void }) => {
   const [messages, setMessages] = useState<Message[]>([
-    {
-      role: 'mentor',
-      text: "Ah, a traveler seeking wisdom! Ask me anything about your current challenge — I shall guide you through the ages. 🕰️",
-    },
-  ])
-  const [input, setInput]     = useState('')
-  const [isTyping, setIsTyping] = useState(false)
-  const bottomRef = useRef<HTMLDivElement>(null)
+    { from:'mentor', text:'Ah, young traveler! Welcome to 1849 California. The Gold Rush has turned ordinary goods into luxury items. What question weighs on your mind?' },
+  ]);
+  const [input, setInput]       = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when messages change
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, isTyping])
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping]);
 
   const sendMessage = async () => {
-    const text = input.trim()
-    if (!text || isTyping) return
+    const text = input.trim();
+    if (!text || isTyping) return;
 
-    // 1. Show user bubble immediately
-    setMessages(prev => [...prev, { role: 'user', text }])
-    setInput('')
-    setIsTyping(true)
+    setMessages(prev => [...prev, { from:'user', text }]);
+    setInput('');
+    setIsTyping(true);
 
-    // 2. Call Gemini
-    const reply = await askMentor(text, era, taskTitle)
+    const reply = await askMentor(text, 'goldRush', 'Current Task');
 
-    // 3. Replace typing indicator with mentor bubble
-    setIsTyping(false)
-    setMessages(prev => [...prev, { role: 'mentor', text: reply }])
-  }
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault()
-      sendMessage()
-    }
-  }
+    setIsTyping(false);
+    setMessages(prev => [...prev, { from:'mentor', text: reply }]);
+  };
 
   return (
-    <div className="flex flex-col h-full bg-void-mid rounded-2xl overflow-hidden border border-white/10">
+    <div style={{ display:'flex', flexDirection:'column', height:'100%', background:cream }}>
 
-      {/* ── Header ── */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-void">
-        {/* Avatar */}
-        <div className="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-void font-bold text-sm flex-shrink-0">
-          PC
+      <div style={{ padding:'44px 18px 14px', borderBottom:'1px solid ' + pink + '20',
+        display:'flex', alignItems:'center', gap:12, flexShrink:0, background:white }}>
+        <button onClick={onBack} style={{
+          background:pink + '12', border:'1.5px solid ' + pink + '30', color:medium,
+          width:34, height:34, borderRadius:10,
+          display:'flex', alignItems:'center', justifyContent:'center',
+          cursor:'pointer', transition:'all 0.2s', flexShrink:0,
+        }}>
+          <ChevronLeft size={18} />
+        </button>
+        <div style={{ width:44, height:44, background:'linear-gradient(135deg,' + pink + ',' + pinkDark + ')',
+          borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center',
+          boxShadow:'0 0 16px ' + pink + '55', flexShrink:0 }}>
+          <GraduationCap size={21} color={white} />
         </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <p className="text-warm font-semibold text-sm">Professor Chronos</p>
-            {/* Online dot */}
-            <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0" />
+        <div style={{ flex:1 }}>
+          <div style={{ fontSize:14, fontWeight:700, color:dark }}>Professor Chronos</div>
+          <div style={{ fontSize:11, color:goodGreen, display:'flex', alignItems:'center', gap:4, marginTop:1 }}>
+            <div style={{ width:6, height:6, background:goodGreen, borderRadius:'50%', animation:'blink 1.6s infinite' }} />
+            Time-Travel Advisor
           </div>
-          <p className="text-warm-muted text-xs">Powered by Gemini</p>
+        </div>
+        <div style={{ background:yellow + '60', border:'1.5px solid ' + yellowDark + '40',
+          color:dark, padding:'4px 11px', borderRadius:10, fontSize:10, fontWeight:700, letterSpacing:1 }}>
+          Gemini
         </div>
       </div>
 
-      {/* ── Messages ── */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-0">
+      <div style={{ flex:1, padding:'18px 18px 8px', overflowY:'auto',
+        display:'flex', flexDirection:'column', gap:14 }}>
         {messages.map((msg, i) => (
-          <div
-            key={i}
-            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm leading-relaxed ${
-                msg.role === 'user'
-                  ? 'bg-gold text-void rounded-br-sm font-medium'
-                  : 'bg-white/10 text-warm rounded-bl-sm'
-              }`}
-            >
+          <div key={i} style={{
+            maxWidth:'88%', padding:'12px 16px',
+            borderRadius: msg.from==='mentor' ? '18px 18px 18px 5px' : '18px 18px 5px 18px',
+            alignSelf: msg.from==='mentor' ? 'flex-start' : 'flex-end',
+            background: msg.from==='mentor' ? white : yellow + '55',
+            border: '1.5px solid ' + (msg.from==='mentor' ? pink + '25' : yellowDark + '30'),
+            boxShadow: msg.from==='mentor' ? '0 4px 14px ' + pink + '10' : 'none',
+          }}>
+            {msg.from==='mentor' && (
+              <div style={{ fontSize:9, color:pink, fontWeight:800, letterSpacing:1.5, marginBottom:5 }}>
+                PROF. CHRONOS
+              </div>
+            )}
+            <div style={{ fontSize:13, color:msg.from==='mentor'?medium:dark, lineHeight:1.65 }}>
               {msg.text}
             </div>
           </div>
         ))}
 
-        {/* Typing indicator */}
         {isTyping && (
-          <div className="flex justify-start">
-            <div className="bg-white/10 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1 items-center">
-              <span className="w-2 h-2 bg-warm-muted rounded-full animate-bounce [animation-delay:0ms]" />
-              <span className="w-2 h-2 bg-warm-muted rounded-full animate-bounce [animation-delay:150ms]" />
-              <span className="w-2 h-2 bg-warm-muted rounded-full animate-bounce [animation-delay:300ms]" />
-            </div>
+          <div style={{ background:white, border:'1.5px solid ' + pink + '25',
+            borderRadius:'18px 18px 18px 5px', padding:'14px 18px',
+            display:'flex', gap:5, alignItems:'center', width:'fit-content',
+            boxShadow:'0 4px 14px ' + pink + '10' }}>
+            {[0,1,2].map(i => (
+              <div key={i} style={{ width:7, height:7, background:pink, borderRadius:'50%',
+                animation:'tdot 1.3s ease-in-out infinite', animationDelay:i*0.15 + 's' }} />
+            ))}
           </div>
         )}
 
         <div ref={bottomRef} />
       </div>
 
-      {/* ── Input ── */}
-      <div className="flex items-center gap-2 px-4 py-3 border-t border-white/10 bg-void">
+      <div style={{ padding:'12px 18px 24px', borderTop:'1px solid ' + pink + '18',
+        display:'flex', gap:10, alignItems:'center', flexShrink:0, background:white }}>
         <input
-          type="text"
+          style={{ flex:1, background:pink + '08', border:'1.5px solid ' + pink + '28',
+            borderRadius:25, padding:'10px 16px', color:dark, fontSize:13, outline:'none' }}
+          type='text'
+          placeholder='Ask Professor Chronos...'
           value={input}
           onChange={e => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Ask Professor Chronos..."
+          onKeyDown={e => { if (e.key === 'Enter') sendMessage(); }}
           disabled={isTyping}
-          className="flex-1 bg-white/10 text-warm placeholder-warm-muted text-sm rounded-xl px-4 py-2 outline-none focus:ring-1 focus:ring-gold disabled:opacity-50"
         />
         <button
           onClick={sendMessage}
           disabled={!input.trim() || isTyping}
-          className="w-9 h-9 rounded-xl bg-gold flex items-center justify-center flex-shrink-0 disabled:opacity-40 active:scale-95 transition-transform"
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M2 8L14 2L8 14L7 9L2 8Z" fill="#05050f" strokeLinejoin="round"/>
-          </svg>
+          style={{ width:40, height:40, background:'linear-gradient(135deg,' + pink + ',' + pinkDark + ')',
+            border:'none', borderRadius:'50%', color:white,
+            display:'flex', alignItems:'center', justifyContent:'center',
+            cursor:'pointer', flexShrink:0, boxShadow:'0 4px 14px ' + pink + '55',
+            transition:'all 0.2s', opacity: (!input.trim() || isTyping) ? 0.5 : 1 }}>
+          <Send size={16} />
         </button>
       </div>
-
     </div>
-  )
-}
+  );
+};
+
+export default MentorScreen;
