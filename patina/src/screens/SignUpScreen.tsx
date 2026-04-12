@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Clock, Eye, EyeOff } from 'lucide-react';
+import type { User } from 'firebase/auth';
 import { createUserWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { cream, pink, pinkLight, pinkDark, yellow, dark, medium, muted, white } from '../tokens';
