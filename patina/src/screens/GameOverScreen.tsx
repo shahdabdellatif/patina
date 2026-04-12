@@ -44,5 +44,9 @@ export default function GameOverScreen() {
         Try Again
       </button>
     </div>
+<<<<<<< HEAD:timevault/src/screens/GameOverScreen.tsx
   )
 }
+=======
+  )}
+>>>>>>> origin/main:patina/src/screens/GameOverScreen.tsx
