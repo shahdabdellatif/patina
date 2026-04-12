@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react"
 import { cream, pink, pinkLight, yellow } from "./tokens"
 
-import SplashScreen from "./screens/SplashScreen"
 import StorySelectScreen from "./screens/StorySelectScreen"
 import LandingScreen from "./screens/LandingScreen"
 import EraIntroScreen from "./screens/EraIntroScreen"
@@ -9,21 +8,41 @@ import TaskScreen from "./screens/TaskScreen"
 import MentorScreen from "./screens/MentorScreen"
 import ResultScreen from "./screens/ResultScreen"
 import ReportCardScreen from "./screens/ReportCardScreen"
-import GlobalStyle from './GlobalStyle';
-import LoginScreen from './screens/LoginScreen';
-import SignUpScreen from './screens/SignUpScreen';
-import PhoneFrame from './components/PhoneFrame';
-import patinaLogo from './assets/Patina_finalll.svg';
+import PhoneFrame from "./components/PhoneFrame"
 
 import { goldRushTasks } from "./data/goldRush"
 import { greatDepressionTasks } from "./data/greatDepression"
 
-// ── Screen IDs ───────────────────────────────────────────
-type Screen = "landing" | "storySelect" | "era" | "task" | "mentor" | "result" | "report"
+type Screen =
+  | "landing"
+  | "storySelect"
+  | "era"
+  | "task"
+  | "mentor"
+  | "result"
+  | "report"
+
 type Era = "goldRush" | "greatDepression"
 
-const SCREENS: Screen[] = ["landing", "storySelect", "era", "task", "mentor", "result", "report"]
-const LABELS = ["Start", "Story Select", "Era Intro", "Task", "Mentor", "Result", "Report"]
+const SCREENS: Screen[] = [
+  "landing",
+  "storySelect",
+  "era",
+  "task",
+  "mentor",
+  "result",
+  "report",
+]
+
+const LABELS = [
+  "Start",
+  "Story Select",
+  "Era Intro",
+  "Task",
+  "Mentor",
+  "Result",
+  "Report",
+]
 
 function pickRandomOutcome(outcomes: any[]) {
   const total = outcomes.reduce((sum, outcome) => sum + outcome.probability, 0)
@@ -37,15 +56,12 @@ function pickRandomOutcome(outcomes: any[]) {
   return outcomes[outcomes.length - 1]
 }
 
-// ── Main App ─────────────────────────────────────────────
 export default function App() {
-  const [screen, setScreen] = useState<Screen | "splash">("splash")
-  const [splashDone, setSplashDone] = useState(false)
+  const [screen, setScreen] = useState<Screen>("landing")
 
   const [era, setEra] = useState<Era>("goldRush")
   const [episodeIndex, setEpisodeIndex] = useState(0)
   const [totalMoney, setTotalMoney] = useState(50)
-  const [startingMoney, setStartingMoney] = useState(50)
   const [livesLeft, setLivesLeft] = useState(3)
 
   const [currentTask, setCurrentTask] = useState<any>(null)
@@ -60,23 +76,12 @@ export default function App() {
     return era === "goldRush" ? goldRushTasks : greatDepressionTasks
   }, [era])
 
-  const currentEraName =
-    era === "goldRush" ? "California Gold Rush" : "The Great Depression"
-
-  const currentTaskForScreen = tasks[episodeIndex]
-
-  const handleSplashDone = () => {
-    setSplashDone(true)
-    setScreen("landing")
-  }
-
   const startEra = (selectedEra: Era) => {
     const baseMoney = selectedEra === "goldRush" ? 50 : 30
 
     setEra(selectedEra)
     setEpisodeIndex(0)
     setTotalMoney(baseMoney)
-    setStartingMoney(baseMoney)
     setLivesLeft(3)
     setCurrentTask(null)
     setSelectedChoice(null)
@@ -128,7 +133,6 @@ export default function App() {
     setEra("goldRush")
     setEpisodeIndex(0)
     setTotalMoney(50)
-    setStartingMoney(50)
     setLivesLeft(3)
     setCurrentTask(null)
     setSelectedChoice(null)
@@ -150,16 +154,16 @@ export default function App() {
 
     if (era === "goldRush") {
       if (score >= 80) {
-        return "You took mostly smart risks, managed your money well, and avoided getting swept up by the crowd. Your strongest habit was choosing long-term value over short-term excitement."
+        return "You took mostly smart risks, managed your money well, and avoided getting swept up by the crowd."
       }
-      return "You chased a few risky opportunities and lost money when emotion got in the way. The Gold Rush rewards boldness, but only when it is backed by patience and planning."
+      return "You chased risky opportunities and lost money when emotion got in the way."
     }
 
     if (score >= 80) {
-      return "You stayed practical under pressure, protected essentials, and made choices that favored stability over panic. Your strongest habit was keeping calm when money felt uncertain."
+      return "You stayed practical under pressure and made choices that favored stability over panic."
     }
 
-    return "You survived a difficult era, but some choices showed how expensive fear and short-term thinking can become. The biggest lesson from the Depression is that steady, informed decisions protect you best in hard times."
+    return "Some choices showed how expensive fear and short-term thinking can become."
   }, [decisionHistory, tasks, era])
 
   const renderScreen = () => {
@@ -169,19 +173,20 @@ export default function App() {
 
       case "storySelect":
         return (
-        <StorySelectScreen
-        onBack={() => setScreen("landing")}
-        onStartGoldRush={() => startEra("goldRush")}
-        onStartDepression={() => startEra("greatDepression")}
-        />
-  )
+          <StorySelectScreen
+            onBack={() => setScreen("landing")}
+            onStartGoldRush={() => startEra("goldRush")}
+            onStartDepression={() => startEra("greatDepression")}
+          />
+        )
 
       case "era":
         return (
           <EraIntroScreen
-            onStart={() => setScreen("task")} era={"goldRush"} onBack={function (): void {
-              throw new Error("Function not implemented.")
-            } }          />
+            onStart={() => setScreen("task")}
+            era={era}
+            onBack={() => setScreen("storySelect")}
+          />
         )
 
       case "task":
@@ -196,11 +201,7 @@ export default function App() {
         )
 
       case "mentor":
-        return (
-          <MentorScreen
-            onBack={() => setScreen("task")}
-          />
-        )
+        return <MentorScreen onBack={() => setScreen("task")} />
 
       case "result":
         return (
@@ -232,50 +233,46 @@ export default function App() {
   }
 
   return (
-    <>
-      {!splashDone && <SplashScreen onDone={handleSplashDone} />}
+    <div
+      style={{
+        background: isLanding
+          ? cream
+          : `linear-gradient(140deg, ${cream} 0%, ${pinkLight} 60%, ${yellow}60 100%)`,
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: isLanding ? "stretch" : "center",
+        justifyContent: isLanding ? "flex-start" : "center",
+        padding: isLanding ? 0 : "40px 20px 60px",
+        gap: isLanding ? 0 : 24,
+      }}
+    >
+      {!isLanding && (
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+          {SCREENS.map((id, i) => (
+            <button
+              key={id}
+              onClick={() => setScreen(id)}
+              style={{
+                background: screen === id ? `${pink}18` : "transparent",
+                border: `1px solid ${screen === id ? pink : `${pink}30`}`,
+                color: screen === id ? pink : "#7a5c8a",
+                padding: "6px 14px",
+                borderRadius: 20,
+                fontSize: 11,
+                cursor: "pointer",
+                letterSpacing: 1,
+                fontWeight: screen === id ? 700 : 400,
+                transition: "all 0.2s",
+              }}
+            >
+              {LABELS[i]}
+            </button>
+          ))}
+        </div>
+      )}
 
-      <div
-        style={{
-          background: isLanding
-            ? cream
-            : `linear-gradient(140deg, ${cream} 0%, ${pinkLight} 60%, ${yellow}60 100%)`,
-          minHeight: "100vh",
-          display: splashDone ? "flex" : "none",
-          flexDirection: "column",
-          alignItems: isLanding ? "stretch" : "center",
-          justifyContent: isLanding ? "flex-start" : "center",
-          padding: isLanding ? 0 : "40px 20px 60px",
-          gap: isLanding ? 0 : 24,
-        }}
-      >
-        {!isLanding && (
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
-            {SCREENS.map((id, i) => (
-              <button
-                key={id}
-                onClick={() => setScreen(id)}
-                style={{
-                  background: screen === id ? `${pink}18` : "transparent",
-                  border: `1px solid ${screen === id ? pink : `${pink}30`}`,
-                  color: screen === id ? pink : "#7a5c8a",
-                  padding: "6px 14px",
-                  borderRadius: 20,
-                  fontSize: 11,
-                  cursor: "pointer",
-                  letterSpacing: 1,
-                  fontWeight: screen === id ? 700 : 400,
-                  transition: "all 0.2s",
-                }}
-              >
-                {LABELS[i]}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {isLanding ? renderScreen() : <PhoneFrame>{renderScreen()}</PhoneFrame>}
-      </div>
-    </>
+      {isLanding ? renderScreen() : <PhoneFrame>{renderScreen()}</PhoneFrame>}
+    </div>
   )
 }
