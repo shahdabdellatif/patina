@@ -68,7 +68,7 @@ const Logo = ({ size = 220 }: Props) => {
     >
       {/* Layer 1: Base SVG image */}
       <img
-        src="/patina-logo.svg"
+        src="./assets/Patina_finalll.svg"
         alt="patina"
         draggable={false}
         style={{
