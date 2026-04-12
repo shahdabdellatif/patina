@@ -2,10 +2,10 @@ import { useNavigate } from 'react-router-dom'
 import { useGameStore } from '../store/gameStore'
 
 export default function GameOverScreen() {
-  const money     = useGameStore(s => s.money)
+  const money = useGameStore(s => s.money)
   const decisions = useGameStore(s => s.decisions)
   const resetGame = useGameStore(s => s.resetGame)
-  const navigate  = useNavigate()
+  const navigate = useNavigate()
 
   const correctCount = decisions.filter(d => d.correct).length
 
@@ -44,4 +44,5 @@ export default function GameOverScreen() {
         Try Again
       </button>
     </div>
-  )}
+  )
+}
