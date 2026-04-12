@@ -21,6 +21,16 @@ const LandingScreen = ({ onStart }: { onStart: () => void }) => (
         background:pink, borderRadius:'50%', filter:'blur(55px)', opacity:0.18 }} />
     </div>
 
+  return (
+    <div className="min-h-screen bg-void flex flex-col items-center justify-center text-center px-6 gap-6">
+      <div className="text-5xl">⏰</div>
+      <h1 className="text-4xl font-extrabold text-gold text-glow-gold">PATINA</h1>
+      <p className="text-warm-muted text-sm">A Financial Time-Travel Adventure</p>
+      <button
+        onClick={() => navigate('/era-intro')}
+        className="bg-gold text-void font-bold px-8 py-3 rounded-xl mt-4 hover:bg-gold-dark active:scale-95 transition-all"
+      >
+        Begin Journey
     <nav style={{ padding:'22px 48px', display:'flex', alignItems:'center',
       justifyContent:'space-between', position:'relative', zIndex:2 }}>
       <div style={{ display:'flex', alignItems:'center', gap:10 }}>
