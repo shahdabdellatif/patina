@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Clock, Eye, EyeOff } from 'lucide-react';
+import { createUserWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
+import { auth, googleProvider } from '../firebase';
 import { cream, pink, pinkLight, pinkDark, yellow, dark, medium, muted, white } from '../tokens';
 
 const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: () => void }) => {
@@ -7,6 +9,39 @@ const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: ()
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleEmailSignUp = async () => {
+    if (!name || !email || !password) { setError('Please fill in all fields'); return; }
+    if (password.length < 6) { setError('Password must be at least 6 characters'); return; }
+    setLoading(true);
+    setError('');
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: name });
+      onSignUp();
+    } catch (e: any) {
+      if (e.code === 'auth/email-already-in-use') {
+        setError('An account with this email already exists');
+      } else {
+        setError('Sign up failed. Please try again.');
+      }
+    }
+    setLoading(false);
+  };
+
+  const handleGoogleSignUp = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      await signInWithPopup(auth, googleProvider);
+      onSignUp();
+    } catch (e: any) {
+      setError('Google sign-in failed. Try again.');
+    }
+    setLoading(false);
+  };
 
   return (
     <div style={{ background:cream, minHeight:'100vh', position:'relative', overflow:'hidden',
@@ -32,18 +67,24 @@ const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: ()
         </div>
 
         <div style={{ background:white, borderRadius:24, padding:'32px 28px',
-          boxShadow:'0 8px 40px ' + pink + '18, 0 2px 8px ' + pink + '10',
-          border:'1.5px solid ' + pink + '20' }}>
+          boxShadow:'0 8px 40px ' + pink + '18', border:'1.5px solid ' + pink + '20' }}>
 
           <h2 style={{ fontSize:22, fontWeight:900, color:dark, marginBottom:6 }}>Create account</h2>
           <p style={{ fontSize:13, color:muted, marginBottom:28 }}>Start your financial time-travel adventure</p>
 
-          <button style={{
+          {error && (
+            <div style={{ background:'#fee2e2', border:'1px solid #fca5a5', borderRadius:10,
+              padding:'10px 14px', marginBottom:16, fontSize:12, color:'#dc2626' }}>
+              {error}
+            </div>
+          )}
+
+          <button onClick={handleGoogleSignUp} disabled={loading} style={{
             width:'100%', padding:'12px 16px', borderRadius:14, marginBottom:16,
             border:'1.5px solid ' + pink + '30', background:white,
             display:'flex', alignItems:'center', justifyContent:'center', gap:10,
             cursor:'pointer', fontSize:13, fontWeight:600, color:dark, transition:'all 0.2s',
-            boxShadow:'0 2px 8px ' + pink + '10',
+            boxShadow:'0 2px 8px ' + pink + '10', opacity:loading?0.7:1,
           }}>
             <svg width="18" height="18" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -64,66 +105,50 @@ const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: ()
             <div>
               <label style={{ fontSize:11, fontWeight:700, color:medium, letterSpacing:1,
                 textTransform:'uppercase', marginBottom:6, display:'block' }}>Full Name</label>
-              <input
-                type='text'
-                value={name}
-                onChange={e => setName(e.target.value)}
+              <input type='text' value={name} onChange={e => setName(e.target.value)}
                 placeholder='Your name'
                 style={{ width:'100%', padding:'11px 14px', borderRadius:12,
                   border:'1.5px solid ' + pink + '30', background:cream,
-                  fontSize:13, color:dark, outline:'none', transition:'all 0.2s',
-                  boxSizing:'border-box' }}
-              />
+                  fontSize:13, color:dark, outline:'none', boxSizing:'border-box' }} />
             </div>
 
             <div>
               <label style={{ fontSize:11, fontWeight:700, color:medium, letterSpacing:1,
                 textTransform:'uppercase', marginBottom:6, display:'block' }}>Email</label>
-              <input
-                type='email'
-                value={email}
-                onChange={e => setEmail(e.target.value)}
+              <input type='email' value={email} onChange={e => setEmail(e.target.value)}
                 placeholder='you@example.com'
                 style={{ width:'100%', padding:'11px 14px', borderRadius:12,
                   border:'1.5px solid ' + pink + '30', background:cream,
-                  fontSize:13, color:dark, outline:'none', transition:'all 0.2s',
-                  boxSizing:'border-box' }}
-              />
+                  fontSize:13, color:dark, outline:'none', boxSizing:'border-box' }} />
             </div>
 
             <div>
               <label style={{ fontSize:11, fontWeight:700, color:medium, letterSpacing:1,
                 textTransform:'uppercase', marginBottom:6, display:'block' }}>Password</label>
               <div style={{ position:'relative' }}>
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder='••••••••'
+                <input type={showPass ? 'text' : 'password'} value={password}
+                  onChange={e => setPassword(e.target.value)} placeholder='••••••••'
                   style={{ width:'100%', padding:'11px 42px 11px 14px', borderRadius:12,
                     border:'1.5px solid ' + pink + '30', background:cream,
-                    fontSize:13, color:dark, outline:'none', transition:'all 0.2s',
-                    boxSizing:'border-box' }}
-                />
+                    fontSize:13, color:dark, outline:'none', boxSizing:'border-box' }} />
                 <button onClick={() => setShowPass(!showPass)} style={{
                   position:'absolute', right:12, top:'50%', transform:'translateY(-50%)',
                   background:'none', border:'none', cursor:'pointer', color:muted, padding:0,
-                  display:'flex', alignItems:'center',
-                }}>
+                  display:'flex', alignItems:'center' }}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
-            <button onClick={onSignUp} style={{
+            <button onClick={handleEmailSignUp} disabled={loading} style={{
               background:'linear-gradient(135deg, ' + pink + ', ' + pinkDark + ')',
               color:white, border:'none', padding:'13px 16px', borderRadius:14,
               fontSize:14, fontWeight:800, cursor:'pointer', letterSpacing:1,
               boxShadow:'0 6px 22px ' + pink + '45',
               display:'flex', alignItems:'center', justifyContent:'center', gap:8,
-              transition:'all 0.2s', width:'100%',
+              transition:'all 0.2s', width:'100%', opacity:loading?0.7:1,
             }}>
-              Create Account <ArrowRight size={16} />
+              {loading ? 'Creating account...' : 'Create Account'} <ArrowRight size={16} />
             </button>
 
             <p style={{ fontSize:11, color:muted, textAlign:'center', lineHeight:1.6 }}>
