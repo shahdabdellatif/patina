@@ -10,7 +10,6 @@ import MentorScreen from './screens/MentorScreen';
 import ResultScreen from './screens/ResultScreen';
 import ReportCardScreen from './screens/ReportCardScreen';
 import GameOverScreen from './screens/GameOverScreen';
-import PhoneFrame from './components/PhoneFrame';
 import patinaLogo from './assets/Patina_finalll.svg';
 import { cream, pinkLight, yellow, pink, medium } from './tokens';
 
@@ -33,6 +32,7 @@ export default function App() {
     switch (screen) {
       case 'login':    return <LoginScreen    onLogin={handleLogin} onSignUp={() => setScreen('signup')} />;
       case 'signup':   return <SignUpScreen   onSignUp={handleSignUp} onLogin={() => setScreen('login')} />;
+      case 'splash':   return <SplashScreen   onDone={handleSplashDone} />;
       case 'landing':  return <LandingScreen  onStart={() => setScreen('era')} />;
       case 'era':      return <EraIntroScreen onStart={() => setScreen('task')} />;
       case 'task':     return <TaskScreen     onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} />;
@@ -44,19 +44,23 @@ export default function App() {
     }
   };
 
-  if (isAuth) return (
-    <>
-      <GlobalStyle />
-      {renderScreen()}
-    </>
-  );
+  if (isAuth) {
+    return (
+      <>
+        <GlobalStyle />
+        {renderScreen()}
+      </>
+    );
+  }
 
-  if (isSplash) return (
-    <>
-      <GlobalStyle />
-      <SplashScreen onDone={handleSplashDone} />
-    </>
-  );
+  if (isSplash) {
+    return (
+      <>
+        <GlobalStyle />
+        {renderScreen()}
+      </>
+    );
+  }
 
   return (
     <>
@@ -70,8 +74,8 @@ export default function App() {
         flexDirection: 'column',
         alignItems: isLanding ? 'stretch' : 'center',
         justifyContent: isLanding ? 'flex-start' : 'center',
-        padding: isLanding ? 0 : '40px 20px 60px',
-        gap: isLanding ? 0 : 24,
+        padding: isLanding ? 0 : '24px 16px 40px',
+        gap: isLanding ? 0 : 20,
       }}>
         <div style={{
           position: 'fixed',
@@ -83,7 +87,7 @@ export default function App() {
           <img
             src={patinaLogo}
             alt="Patina logo"
-            style={{ width: isLanding ? 112 : 88, height: isLanding ? 112 : 88, objectFit: 'contain' }}
+            style={{ width: isLanding ? 96 : 80, height: isLanding ? 96 : 80, objectFit: 'contain' }}
           />
         </div>
         {!isLanding && (
@@ -106,7 +110,16 @@ export default function App() {
             ))}
           </div>
         )}
-        {isLanding ? renderScreen() : <PhoneFrame>{renderScreen()}</PhoneFrame>}
+        <div style={{
+          width: isLanding ? '100%' : 'min(100%, 430px)',
+          minHeight: isLanding ? '100vh' : 'calc(100vh - 120px)',
+          borderRadius: isLanding ? 0 : 32,
+          overflow: 'hidden',
+          boxShadow: isLanding ? 'none' : '0 18px 60px ' + pink + '20',
+          background: isLanding ? 'transparent' : cream,
+        }}>
+          {renderScreen()}
+        </div>
       </div>
     </>
   );

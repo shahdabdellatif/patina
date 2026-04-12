@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, Clock, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import patinaLogo from '../assets/Patina_finalll.svg';
 import { cream, pink, pinkLight, pinkDark, yellow, dark, medium, muted, white } from '../tokens';
 
 const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: () => void }) => {
@@ -21,14 +22,12 @@ const SignUpScreen = ({ onSignUp, onLogin }: { onSignUp: () => void; onLogin: ()
 
       <div style={{ position:'relative', zIndex:2, width:'100%', maxWidth:400 }}>
 
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:10, marginBottom:32 }}>
-          <div style={{ width:40, height:40, background:pink, borderRadius:12,
-            display:'flex', alignItems:'center', justifyContent:'center',
-            boxShadow:'0 4px 14px ' + pink + '60' }}>
-            <Clock size={20} color={white} strokeWidth={2.5} />
-          </div>
-          <span style={{ fontFamily:"'Fredoka One', cursive", fontSize:22, color:dark,
-            letterSpacing:2, textTransform:'uppercase' }}>patina</span>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', marginBottom:32 }}>
+          <img
+            src={patinaLogo}
+            alt="Patina logo"
+            style={{ width:160, height:160, objectFit:'contain' }}
+          />
         </div>
 
         <div style={{ background:white, borderRadius:24, padding:'32px 28px',

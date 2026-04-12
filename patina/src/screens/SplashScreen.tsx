@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Logo from '../components/Logo';
-import { cream, pink, yellow, medium, muted } from '../tokens';
+import { cream, pink, yellow, muted } from '../tokens';
 
 const SplashScreen = ({ onDone }: { onDone: () => void }) => {
   const [exiting, setExiting] = useState(false);
@@ -15,12 +15,13 @@ const SplashScreen = ({ onDone }: { onDone: () => void }) => {
 
   return (
     <div style={{
-      position: 'fixed', inset: 0, zIndex: 999,
+      position: 'relative', inset: 0, zIndex: 999,
       background: cream,
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       animation: exiting ? 'splash-out 0.6s ease-in forwards' : 'splash-in 0.5s ease-out forwards',
       overflow: 'hidden',
+      minHeight: '100vh',
     }}>
       <div style={{ position:'absolute', inset:0, pointerEvents:'none' }}>
         <div style={{ position:'absolute', top:-120, right:-120, width:420, height:420,
@@ -36,11 +37,9 @@ const SplashScreen = ({ onDone }: { onDone: () => void }) => {
       </div>
 
       <div style={{ position:'relative', zIndex:2, display:'flex', flexDirection:'column', alignItems:'center', gap:4 }}>
-        <Logo size={420} />
-        <p style={{ fontSize:11, letterSpacing:4.5, color:medium, textTransform:'uppercase',
-          fontWeight:600, marginTop:8, animation:'splash-in 0.8s ease-out 0.5s both' }}>
-          A Financial Time-Travel Adventure
-        </p>
+        <div style={{ animation:'splash-logo-intro 1.8s cubic-bezier(.16,1,.3,1) both', transformOrigin:'center center' }}>
+          <Logo size={440} />
+        </div>
         <div style={{ marginTop:32, width:160, height:3,
           background:pink + '20', borderRadius:3, overflow:'hidden' }}>
           <div style={{ height:'100%', borderRadius:3,

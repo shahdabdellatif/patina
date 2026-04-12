@@ -19,6 +19,12 @@ const GlobalStyle = () => (
     }
     @keyframes splash-in  { 0%{opacity:0;transform:scale(.92)} 100%{opacity:1;transform:scale(1)} }
     @keyframes splash-out { 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.04)} }
+    @keyframes splash-logo-intro {
+      0%   { opacity:0; transform:perspective(1200px) translateY(120px) scale(.38) rotateX(22deg) rotateY(-10deg); filter:blur(18px) saturate(.75) }
+      35%  { opacity:1; transform:perspective(1200px) translateY(-20px) scale(1.12) rotateX(-6deg) rotateY(3deg); filter:blur(0) saturate(1.12) }
+      60%  { opacity:1; transform:perspective(1200px) translateY(10px) scale(.96) rotateX(2deg) rotateY(-1deg); filter:blur(0) saturate(1) }
+      100% { opacity:1; transform:perspective(1200px) translateY(0) scale(1) rotateX(0) rotateY(0); filter:blur(0) saturate(1) }
+    }
     @keyframes progress-fill { 0%{width:0%} 100%{width:100%} }
     @keyframes pulse-ring {
       0%  {transform:translate(-50%,-50%) scale(.95);opacity:.55}

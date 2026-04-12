@@ -91,11 +91,6 @@ const Logo = ({ size = 220 }: { size?: number }) => {
         ))}
 
         {hovered && (
-          <rect x="7" y="7" width="361" height="361" rx="22" fill="none"
-            stroke={pink} strokeWidth="1.8" strokeDasharray="9 6" opacity="0.65"
-            style={{ transformOrigin:"187.5px 187.5px", animation:"ring-spin 14s linear infinite" }} />
-        )}
-        {hovered && (
           <ellipse cx="180" cy="250" rx="82" ry="13" fill={pink} opacity="0.18">
             <animate attributeName="opacity" values="0.1;0.28;0.1" dur="1.5s" repeatCount="indefinite" />
           </ellipse>

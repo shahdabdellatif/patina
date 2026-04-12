@@ -38,12 +38,8 @@ const LandingScreen = ({ onStart }: { onStart: () => void }) => (
       position:'relative', zIndex:2, textAlign:'center' }}>
 
       <div style={{ position:'relative', marginBottom:24 }}>
-        <div style={{ position:'absolute', top:-20, left:-20, right:-20, bottom:-20,
-          borderRadius:'50%', border:'2px solid ' + pink + '22', animation:'spin 24s linear infinite' }} />
-        <div style={{ position:'absolute', top:-8, left:-8, right:-8, bottom:-8,
-          borderRadius:'50%', border:'1.5px dashed ' + yellow + '60', animation:'counter-spin 18s linear infinite' }} />
         <div style={{ animation:'float 4.5s ease-in-out infinite' }}>
-          <Logo size={420} />
+          <Logo size={260} />
         </div>
       </div>
 
