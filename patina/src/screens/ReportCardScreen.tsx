@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameStore, selectScore, selectGrade } from '../store/gameStore'
+import { generateReportSummary } from '../services/gemini'
 
 export default function ReportCardScreen() {
   const navigate  = useNavigate()
@@ -11,6 +13,20 @@ export default function ReportCardScreen() {
   const grade     = useGameStore(selectGrade)
 
   const isLastEra = era === 'greatDepression'
+
+  // ── AI Summary (Dev 4) ──
+  const [summary, setSummary]     = useState('')
+  const [loadingAI, setLoadingAI] = useState(true)
+
+  useEffect(() => {
+    const fetchSummary = async () => {
+      const result = await generateReportSummary(decisions, era, money)
+      setSummary(result)
+      setLoadingAI(false)
+    }
+    fetchSummary()
+  }, [])
+  // ────────────────────────
 
   const handleNext = () => {
     if (isLastEra) {
@@ -34,6 +50,21 @@ export default function ReportCardScreen() {
       </div>
 
       <p className="text-warm text-sm">{score}% correct · ${money} balance</p>
+
+      {/* ── AI Summary Box (Dev 4) ── */}
+      <div className="w-full max-w-[300px] bg-void-mid border border-white/10 rounded-2xl px-4 py-4 text-left">
+        <p className="text-gold text-xs font-semibold mb-2">Professor Chronos says</p>
+        {loadingAI ? (
+          <div className="space-y-2 animate-pulse">
+            <div className="h-3 bg-white/10 rounded w-full" />
+            <div className="h-3 bg-white/10 rounded w-4/5" />
+            <div className="h-3 bg-white/10 rounded w-3/5" />
+          </div>
+        ) : (
+          <p className="text-warm-muted text-xs leading-relaxed">{summary}</p>
+        )}
+      </div>
+      {/* ────────────────────────── */}
 
       <div className="w-full max-w-[300px] text-left space-y-2">
         {decisions.map(d => (
