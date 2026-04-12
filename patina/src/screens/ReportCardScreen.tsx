@@ -65,7 +65,7 @@ const ReportCardScreen = ({
           alignItems: "center",
           gap: 8
         }}>
-          <Trophy size={20} color={pink} /> Era Complete
+          <Trophy size={20} color={pink} /> You Did It!
         </div>
         <div style={{ fontSize: 11, color: muted, letterSpacing: 1 }}>
           {eraName} · Journey Summary
@@ -78,7 +78,7 @@ const ReportCardScreen = ({
         overflowY: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: 16
+        gap: 18
       }}>
         {/* Reflection circle */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24, marginBottom: 4 }}>
