@@ -6,7 +6,7 @@ export default function LandingScreen() {
   return (
     <div className="min-h-screen bg-void flex flex-col items-center justify-center text-center px-6 gap-6">
       <div className="text-5xl">⏰</div>
-      <h1 className="text-4xl font-extrabold text-gold text-glow-gold">TIME VAULT</h1>
+      <h1 className="text-4xl font-extrabold text-gold text-glow-gold">PATINA</h1>
       <p className="text-warm-muted text-sm">A Financial Time-Travel Adventure</p>
       <button
         onClick={() => navigate('/era-intro')}
