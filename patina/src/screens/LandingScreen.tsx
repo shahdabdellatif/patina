@@ -1,5 +1,6 @@
-import { Clock, ArrowRight, TrendingUp, GraduationCap, Trophy, BookOpen } from 'lucide-react';
+import { ArrowRight, TrendingUp, GraduationCap, Trophy, BookOpen } from 'lucide-react';
 import Logo from '../components/Logo';
+import patinaLogo from '../assets/Patina_finalll.svg';
 import { cream, pink, pinkLight, pinkDark, yellow, yellowDark, dark, medium, muted, white } from '../tokens';
 
 const LandingScreen = ({ onStart }: { onStart: () => void }) => (
@@ -23,14 +24,15 @@ const LandingScreen = ({ onStart }: { onStart: () => void }) => (
 
     <nav style={{ padding:'22px 48px', display:'flex', alignItems:'center',
       justifyContent:'space-between', position:'relative', zIndex:2 }}>
-      <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-        <div style={{ width:36, height:36, background:pink, borderRadius:10,
-          display:'flex', alignItems:'center', justifyContent:'center',
-          boxShadow:'0 4px 14px ' + pink + '60' }}>
-          <Clock size={18} color={white} strokeWidth={2.5} />
+      <div style={{ display:'flex', alignItems:'center' }}>
+        <div style={{ width:128, height:128,
+          display:'flex', alignItems:'center', justifyContent:'center' }}>
+          <img
+            src={patinaLogo}
+            alt="Patina logo"
+            style={{ width:128, height:128, objectFit:'contain' }}
+          />
         </div>
-        <span style={{ fontFamily:"'Fredoka One', cursive", fontWeight:400, fontSize:18,
-          color:dark, letterSpacing:2, textTransform:'uppercase' }}>patina</span>
       </div>
       <div style={{ display:'flex', gap:6 }}>
         {['Finance','History','Strategy'].map(t => (

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import GlobalStyle from './GlobalStyle';
+import LoginScreen from './screens/LoginScreen';
+import SignUpScreen from './screens/SignUpScreen';
 import SplashScreen from './screens/SplashScreen';
 import LandingScreen from './screens/LandingScreen';
 import EraIntroScreen from './screens/EraIntroScreen';
@@ -15,36 +17,55 @@ const SCREENS = ['landing','era','task','mentor','result','report','gameover'];
 const LABELS  = ['Start','Era Intro','Task','Mentor','Result','Report','Game Over'];
 
 export default function App() {
-  const [screen, setScreen] = useState('splash');
-  const [splashDone, setSplashDone] = useState(false);
+  const [screen, setScreen] = useState('login');
   const isLanding = screen === 'landing';
+  const isAuth = screen === 'login' || screen === 'signup';
+  const isSplash = screen === 'splash';
 
+  const handleLogin = () => setScreen('splash');
+  const handleSignUp = () => setScreen('splash');
   const handleSplashDone = () => {
-    setSplashDone(true);
     setScreen('landing');
   };
 
   const renderScreen = () => {
     switch (screen) {
-      case 'landing':  return <LandingScreen    onStart={() => setScreen('era')} />;
-      case 'era':      return <EraIntroScreen   onStart={() => setScreen('task')} />;
-      case 'task':     return <TaskScreen       onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} />;
-      case 'mentor':   return <MentorScreen     onBack={() => setScreen('task')} />;
-      case 'result':   return <ResultScreen     onNext={() => setScreen('report')} />;
+      case 'login':    return <LoginScreen    onLogin={handleLogin} onSignUp={() => setScreen('signup')} />;
+      case 'signup':   return <SignUpScreen   onSignUp={handleSignUp} onLogin={() => setScreen('login')} />;
+      case 'landing':  return <LandingScreen  onStart={() => setScreen('era')} />;
+      case 'era':      return <EraIntroScreen onStart={() => setScreen('task')} />;
+      case 'task':     return <TaskScreen     onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} />;
+      case 'mentor':   return <MentorScreen   onBack={() => setScreen('task')} />;
+      case 'result':   return <ResultScreen   onNext={() => setScreen('report')} />;
       case 'report':   return <ReportCardScreen onNext={() => setScreen('era')} onReplay={() => setScreen('landing')} />;
       case 'gameover': return <GameOverScreen />;
       default:         return null;
     }
   };
 
+  if (isAuth) return (
+    <>
+      <GlobalStyle />
+      {renderScreen()}
+    </>
+  );
+
+  if (isSplash) return (
+    <>
+      <GlobalStyle />
+      <SplashScreen onDone={handleSplashDone} />
+    </>
+  );
+
   return (
     <>
       <GlobalStyle />
-      {!splashDone && <SplashScreen onDone={handleSplashDone} />}
       <div style={{
-        background: isLanding ? cream : 'linear-gradient(140deg, ' + cream + ' 0%, ' + pinkLight + ' 60%, ' + yellow + ' 100%)',
+        background: isLanding
+          ? cream
+          : 'linear-gradient(140deg, ' + cream + ' 0%, ' + pinkLight + ' 60%, ' + yellow + ' 100%)',
         minHeight: '100vh',
-        display: splashDone ? 'flex' : 'none',
+        display: 'flex',
         flexDirection: 'column',
         alignItems: isLanding ? 'stretch' : 'center',
         justifyContent: isLanding ? 'flex-start' : 'center',
