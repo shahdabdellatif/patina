@@ -29,7 +29,9 @@ export default function GameOverScreen() {
         </div>
         <div className="flex items-center justify-between">
           <span className="text-warm/60 text-sm">✅ Correct Choices</span>
-          <span className="font-bold text-sm text-white">{correctCount} / {decisions.length}</span>
+          <span className="font-bold text-sm text-white">
+            {correctCount} / {decisions.length}
+          </span>
         </div>
       </div>
 
