@@ -1,6 +1,5 @@
 import { ArrowRight, TrendingUp, GraduationCap, Trophy, BookOpen } from 'lucide-react';
 import Logo from '../components/Logo';
-import patinaLogo from '../assets/Patina_finalll.svg';
 import { cream, pink, pinkLight, pinkDark, yellow, yellowDark, dark, medium, muted, white } from '../tokens';
 
 const LandingScreen = ({ onStart }: { onStart: () => void }) => (
@@ -24,16 +23,7 @@ const LandingScreen = ({ onStart }: { onStart: () => void }) => (
 
     <nav style={{ padding:'22px 48px', display:'flex', alignItems:'center',
       justifyContent:'space-between', position:'relative', zIndex:2 }}>
-      <div style={{ display:'flex', alignItems:'center' }}>
-        <div style={{ width:128, height:128,
-          display:'flex', alignItems:'center', justifyContent:'center' }}>
-          <img
-            src={patinaLogo}
-            alt="Patina logo"
-            style={{ width:128, height:128, objectFit:'contain' }}
-          />
-        </div>
-      </div>
+      <div />
       <div style={{ display:'flex', gap:6 }}>
         {['Finance','History','Strategy'].map(t => (
           <span key={t} style={{ fontSize:11, color:medium, letterSpacing:1.5, textTransform:'uppercase',
@@ -53,7 +43,7 @@ const LandingScreen = ({ onStart }: { onStart: () => void }) => (
         <div style={{ position:'absolute', top:-8, left:-8, right:-8, bottom:-8,
           borderRadius:'50%', border:'1.5px dashed ' + yellow + '60', animation:'counter-spin 18s linear infinite' }} />
         <div style={{ animation:'float 4.5s ease-in-out infinite' }}>
-          <Logo size={210} />
+          <Logo size={420} />
         </div>
       </div>
 

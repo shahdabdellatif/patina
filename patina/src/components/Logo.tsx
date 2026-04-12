@@ -65,25 +65,10 @@ const Logo = ({ size = 220 }: { size?: number }) => {
         style={{ position:"absolute", inset:0, width:"100%", height:"100%", pointerEvents:"none" }}
         aria-hidden="true">
         <defs>
-          <linearGradient id="patina-shimmer-grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
-            <stop offset="0%"   stopColor="#c9a820" stopOpacity="0" />
-            <stop offset="25%"  stopColor="#ffe886" stopOpacity="0" />
-            <stop offset="45%"  stopColor="#fff8d8" stopOpacity="1" />
-            <stop offset="55%"  stopColor="#ffe886" stopOpacity="0.9" />
-            <stop offset="75%"  stopColor="#c9a820" stopOpacity="0" />
-            <stop offset="100%" stopColor="#c9a820" stopOpacity="0" />
-            <animateTransform attributeName="gradientTransform" type="translate" from="-1.4 0" to="1.4 0" dur="2.2s" repeatCount="indefinite" />
-          </linearGradient>
-          <clipPath id="patina-text-area">
-            <rect x="88" y="154" width="192" height="74" rx="6" />
-          </clipPath>
           <clipPath id="patina-wave-area">
             <rect x="58" y="212" width="260" height="44" />
           </clipPath>
         </defs>
-
-        <rect x="88" y="154" width="192" height="74" fill="url(#patina-shimmer-grad)"
-          clipPath="url(#patina-text-area)" opacity="0.82" style={{ mixBlendMode:"overlay" }} />
 
         <g clipPath="url(#patina-wave-area)">
           <g style={{ animation: hovered ? "wave-hover 1.5s ease-in-out infinite" : "wave-idle 3.5s ease-in-out infinite" }}>

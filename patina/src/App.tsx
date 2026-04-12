@@ -11,6 +11,7 @@ import ResultScreen from './screens/ResultScreen';
 import ReportCardScreen from './screens/ReportCardScreen';
 import GameOverScreen from './screens/GameOverScreen';
 import PhoneFrame from './components/PhoneFrame';
+import patinaLogo from './assets/Patina_finalll.svg';
 import { cream, pinkLight, yellow, pink, medium } from './tokens';
 
 const SCREENS = ['landing','era','task','mentor','result','report','gameover'];
@@ -72,6 +73,19 @@ export default function App() {
         padding: isLanding ? 0 : '40px 20px 60px',
         gap: isLanding ? 0 : 24,
       }}>
+        <div style={{
+          position: 'fixed',
+          top: 16,
+          left: 20,
+          zIndex: 20,
+          pointerEvents: 'none',
+        }}>
+          <img
+            src={patinaLogo}
+            alt="Patina logo"
+            style={{ width: isLanding ? 112 : 88, height: isLanding ? 112 : 88, objectFit: 'contain' }}
+          />
+        </div>
         {!isLanding && (
           <div style={{ display:'flex', gap:6, flexWrap:'wrap', justifyContent:'center' }}>
             {SCREENS.map((id, i) => (
