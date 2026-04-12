@@ -38,9 +38,9 @@ export const useGameStore = create<GameState>((set) => ({
       gameOver: false,
     })),
 
-  recordDecision: (taskId, taskTitle, correct, moneyDelta) =>
+  recordDecision: (taskId, correct, moneyDelta, consequence) =>
     set(state => ({
-      decisions: [...state.decisions, { taskId, taskTitle, correct, moneyDelta }],
+      decisions: [...state.decisions, { taskId, correct, moneyDelta, consequence }],
     })),
 }))
 

@@ -1,41 +1,78 @@
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
-import { useGameStore } from './store/gameStore'
+import { useState } from 'react';
+import GlobalStyle from './GlobalStyle';
+import SplashScreen from './screens/SplashScreen';
+import LandingScreen from './screens/LandingScreen';
+import EraIntroScreen from './screens/EraIntroScreen';
+import TaskScreen from './screens/TaskScreen';
+import MentorScreen from './screens/MentorScreen';
+import ResultScreen from './screens/ResultScreen';
+import ReportCardScreen from './screens/ReportCardScreen';
+import GameOverScreen from './screens/GameOverScreen';
+import PhoneFrame from './components/PhoneFrame';
+import { cream, pinkLight, yellow, pink, medium } from './tokens';
 
-import LandingScreen     from './screens/LandingScreen'
-import EraIntroScreen    from './screens/EraIntroScreen'
-import TaskScreen        from './screens/TaskScreen'
-import ResultScreen      from './screens/ResultScreen'
-import ReportCardScreen  from './screens/ReportCardScreen'
-import GameOverScreen    from './screens/GameOverScreen'
-
-function GameOverGuard({ children }: { children: React.ReactNode }) {
-  const gameOver = useGameStore(s => s.gameOver)
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    if (gameOver) navigate('/game-over', { replace: true })
-  }, [gameOver, navigate])
-
-  return <>{children}</>
-}
+const SCREENS = ['landing','era','task','mentor','result','report','gameover'];
+const LABELS  = ['Start','Era Intro','Task','Mentor','Result','Report','Game Over'];
 
 export default function App() {
+  const [screen, setScreen] = useState('splash');
+  const [splashDone, setSplashDone] = useState(false);
+  const isLanding = screen === 'landing';
+
+  const handleSplashDone = () => {
+    setSplashDone(true);
+    setScreen('landing');
+  };
+
+  const renderScreen = () => {
+    switch (screen) {
+      case 'landing':  return <LandingScreen    onStart={() => setScreen('era')} />;
+      case 'era':      return <EraIntroScreen   onStart={() => setScreen('task')} />;
+      case 'task':     return <TaskScreen       onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} />;
+      case 'mentor':   return <MentorScreen     onBack={() => setScreen('task')} />;
+      case 'result':   return <ResultScreen     onNext={() => setScreen('report')} />;
+      case 'report':   return <ReportCardScreen onNext={() => setScreen('era')} onReplay={() => setScreen('landing')} />;
+      case 'gameover': return <GameOverScreen />;
+      default:         return null;
+    }
+  };
+
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-void flex justify-center">
-        <div className="w-full max-w-[430px] relative">
-          <Routes>
-            <Route path="/"          element={<LandingScreen />} />
-            <Route path="/game-over" element={<GameOverScreen />} />
-            <Route path="/era-intro" element={<GameOverGuard><EraIntroScreen /></GameOverGuard>} />
-            <Route path="/task"      element={<GameOverGuard><TaskScreen /></GameOverGuard>} />
-            <Route path="/result"    element={<GameOverGuard><ResultScreen /></GameOverGuard>} />
-            <Route path="/report"    element={<GameOverGuard><ReportCardScreen /></GameOverGuard>} />
-            <Route path="*"          element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
+    <>
+      <GlobalStyle />
+      {!splashDone && <SplashScreen onDone={handleSplashDone} />}
+      <div style={{
+        background: isLanding ? cream : 'linear-gradient(140deg, ' + cream + ' 0%, ' + pinkLight + ' 60%, ' + yellow + ' 100%)',
+        minHeight: '100vh',
+        display: splashDone ? 'flex' : 'none',
+        flexDirection: 'column',
+        alignItems: isLanding ? 'stretch' : 'center',
+        justifyContent: isLanding ? 'flex-start' : 'center',
+        padding: isLanding ? 0 : '40px 20px 60px',
+        gap: isLanding ? 0 : 24,
+      }}>
+        {!isLanding && (
+          <div style={{ display:'flex', gap:6, flexWrap:'wrap', justifyContent:'center' }}>
+            {SCREENS.map((id, i) => (
+              <button
+                key={id}
+                onClick={() => setScreen(id)}
+                style={{
+                  background: screen===id ? pink + '18' : 'transparent',
+                  border: '1px solid ' + (screen===id ? pink : pink + '30'),
+                  color: screen===id ? pink : medium,
+                  padding: '6px 14px', borderRadius: 20,
+                  fontSize: 11, cursor: 'pointer', letterSpacing: 1,
+                  fontWeight: screen===id ? 700 : 400, transition: 'all 0.2s',
+                }}
+              >
+                {LABELS[i]}
+              </button>
+            ))}
+          </div>
+        )}
+        {isLanding ? renderScreen() : <PhoneFrame>{renderScreen()}</PhoneFrame>}
       </div>
-    </BrowserRouter>
-  )
+    </>
+  );
 }

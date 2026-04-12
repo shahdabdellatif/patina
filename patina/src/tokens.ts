@@ -1,0 +1,12 @@
+export const cream     = "#fff8d8";
+export const pink      = "#ff8fb4";
+export const pinkLight = "#ffe0ec";
+export const pinkDark  = "#e0608e";
+export const yellow    = "#ffe886";
+export const yellowDark= "#c9a820";
+export const dark      = "#2d1f3d";
+export const medium    = "#7a5c8a";
+export const muted     = "#c4a8d4";
+export const white     = "#ffffff";
+export const goodGreen = "#3db87a";
+export const badRed    = "#e05252";
