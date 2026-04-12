@@ -36,7 +36,7 @@ const SplashScreen = ({ onDone }: { onDone: () => void }) => {
       </div>
 
       <div style={{ position:'relative', zIndex:2, display:'flex', flexDirection:'column', alignItems:'center', gap:4 }}>
-        <Logo size={220} />
+        <Logo size={420} />
         <p style={{ fontSize:11, letterSpacing:4.5, color:medium, textTransform:'uppercase',
           fontWeight:600, marginTop:8, animation:'splash-in 0.8s ease-out 0.5s both' }}>
           A Financial Time-Travel Adventure

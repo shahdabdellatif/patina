@@ -1,6 +1,6 @@
 import { yellow } from '../tokens';
 
-const CharacterAlex = ({ worried = false }: { worried?: boolean }) => (
+const CharacterAlex = ({ worried: _worried = false }: { worried?: boolean }) => (
   <svg width='58' height='85' viewBox='0 0 58 85' fill='none'>
     <rect x='17' y='5'  width='24' height='17' rx='4' fill='#8B6914' />
     <rect x='17' y='18' width='24' height='4'  rx='1' fill={yellow} opacity='0.7' />

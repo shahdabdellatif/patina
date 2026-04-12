@@ -3,7 +3,7 @@ import { Heart, DollarSign, GraduationCap, ShoppingCart, Hammer } from 'lucide-r
 import CharacterAlex from '../components/CharacterAlex';
 import { cream, pink, pinkLight, pinkDark, yellow, yellowDark, dark, medium, muted, white } from '../tokens';
 
-const TaskScreen = ({ onMentor, onResult, onGameOver }: { onMentor: () => void; onResult: () => void; onGameOver: () => void }) => {
+const TaskScreen = ({ onMentor, onResult }: { onMentor: () => void; onResult: () => void }) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const reactions = [

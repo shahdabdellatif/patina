@@ -11,6 +11,7 @@ import ResultScreen from './screens/ResultScreen';
 import ReportCardScreen from './screens/ReportCardScreen';
 import GameOverScreen from './screens/GameOverScreen';
 import PhoneFrame from './components/PhoneFrame';
+import patinaLogo from './assets/Patina_finalll.svg';
 import { cream, pinkLight, yellow, pink, medium } from './tokens';
 
 const SCREENS = ['landing','era','task','mentor','result','report','gameover'];
@@ -18,7 +19,6 @@ const LABELS  = ['Start','Era Intro','Task','Mentor','Result','Report','Game Ove
 
 export default function App() {
   const [screen, setScreen] = useState('login');
-  const [splashDone, setSplashDone] = useState(false);
   const isLanding = screen === 'landing';
   const isAuth = screen === 'login' || screen === 'signup';
   const isSplash = screen === 'splash';
@@ -26,7 +26,6 @@ export default function App() {
   const handleLogin = () => setScreen('splash');
   const handleSignUp = () => setScreen('splash');
   const handleSplashDone = () => {
-    setSplashDone(true);
     setScreen('landing');
   };
 
@@ -36,11 +35,11 @@ export default function App() {
       case 'signup':   return <SignUpScreen   onSignUp={handleSignUp} onLogin={() => setScreen('login')} />;
       case 'landing':  return <LandingScreen  onStart={() => setScreen('era')} />;
       case 'era':      return <EraIntroScreen onStart={() => setScreen('task')} />;
-      case 'task':     return <TaskScreen     onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} onGameOver={() => setScreen('gameover')} />;
+      case 'task':     return <TaskScreen     onMentor={() => setScreen('mentor')} onResult={() => setScreen('result')} />;
       case 'mentor':   return <MentorScreen   onBack={() => setScreen('task')} />;
       case 'result':   return <ResultScreen   onNext={() => setScreen('report')} />;
       case 'report':   return <ReportCardScreen onNext={() => setScreen('era')} onReplay={() => setScreen('landing')} />;
-      case 'gameover': return <GameOverScreen onReplay={() => setScreen('login')} />;
+      case 'gameover': return <GameOverScreen />;
       default:         return null;
     }
   };
@@ -74,6 +73,19 @@ export default function App() {
         padding: isLanding ? 0 : '40px 20px 60px',
         gap: isLanding ? 0 : 24,
       }}>
+        <div style={{
+          position: 'fixed',
+          top: 16,
+          left: 20,
+          zIndex: 20,
+          pointerEvents: 'none',
+        }}>
+          <img
+            src={patinaLogo}
+            alt="Patina logo"
+            style={{ width: isLanding ? 112 : 88, height: isLanding ? 112 : 88, objectFit: 'contain' }}
+          />
+        </div>
         {!isLanding && (
           <div style={{ display:'flex', gap:6, flexWrap:'wrap', justifyContent:'center' }}>
             {SCREENS.map((id, i) => (

@@ -1,4 +1,4 @@
-import { pink, yellow, muted } from "./tokens";
+import { pink, muted } from "./tokens";
 
 const GlobalStyle = () => (
   <style>{`

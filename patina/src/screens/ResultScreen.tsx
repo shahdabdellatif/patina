@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle, TrendingUp, Lightbulb } from 'lucide-react';
-import { cream, pink, pinkDark, yellow, dark, medium, white, goodGreen } from '../tokens';
+import { cream, pink, pinkDark, yellow, medium, white, goodGreen } from '../tokens';
 
 const ResultScreen = ({ onNext }: { onNext: () => void }) => (
   <div style={{ display:'flex', flexDirection:'column', height:'100%', background:cream,
