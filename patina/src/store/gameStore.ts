@@ -1,11 +1,11 @@
 import { create } from 'zustand'
-import type { Era, Decision, GameState } from '../types'
+import type { Era, GameState } from '../types'
 
 const STARTING_LIVES = 3
 const STARTING_MONEY = 50
 const STARTING_ERA: Era = 'goldRush'
 
-export const useGameStore = create<GameState>((set, get) => ({
+export const useGameStore = create<GameState>((set) => ({
   lives: STARTING_LIVES,
   money: STARTING_MONEY,
   currentEra: STARTING_ERA,
