@@ -45,3 +45,4 @@ export default function GameOverScreen() {
       </button>
     </div>
   )
+}
