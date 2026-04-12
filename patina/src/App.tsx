@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { cream, pink, pinkLight, yellow } from "./tokens"
 
 import SplashScreen from "./screens/SplashScreen"
+import StorySelectScreen from "./screens/StorySelectScreen"
 import LandingScreen from "./screens/LandingScreen"
 import EraIntroScreen from "./screens/EraIntroScreen"
 import TaskScreen from "./screens/TaskScreen"
@@ -61,11 +62,11 @@ const PhoneFrame = ({ children }: { children: React.ReactNode }) => (
 )
 
 // ── Screen IDs ───────────────────────────────────────────
-type Screen = "landing" | "era" | "task" | "mentor" | "result" | "report"
+type Screen = "landing" | "storySelect" | "era" | "task" | "mentor" | "result" | "report"
 type Era = "goldRush" | "greatDepression"
 
-const SCREENS: Screen[] = ["landing", "era", "task", "mentor", "result", "report"]
-const LABELS = ["Start", "Era Intro", "Task", "Mentor", "Result", "Report"]
+const SCREENS: Screen[] = ["landing", "storySelect", "era", "task", "mentor", "result", "report"]
+const LABELS = ["Start", "Story Select", "Era Intro", "Task", "Mentor", "Result", "Report"]
 
 function pickRandomOutcome(outcomes: any[]) {
   const total = outcomes.reduce((sum, outcome) => sum + outcome.probability, 0)
@@ -207,20 +208,23 @@ export default function App() {
   const renderScreen = () => {
     switch (screen) {
       case "landing":
+        return <LandingScreen onStart={() => setScreen("storySelect")} />
+
+      case "storySelect":
         return (
-          <LandingScreen
-            onStartGoldRush={() => startEra("goldRush")}
-            onStartDepression={() => startEra("greatDepression")}
-          />
-        )
+        <StorySelectScreen
+        onBack={() => setScreen("landing")}
+        onStartGoldRush={() => startEra("goldRush")}
+        onStartDepression={() => startEra("greatDepression")}
+        />
+  )
 
       case "era":
         return (
           <EraIntroScreen
-            era={era}
-            eraName={currentEraName}
-            onStart={() => setScreen("task")}
-          />
+            onStart={() => setScreen("task")} era={"goldRush"} onBack={function (): void {
+              throw new Error("Function not implemented.")
+            } }          />
         )
 
       case "task":
@@ -237,8 +241,6 @@ export default function App() {
       case "mentor":
         return (
           <MentorScreen
-            era={era}
-            task={currentTaskForScreen}
             onBack={() => setScreen("task")}
           />
         )
@@ -260,13 +262,10 @@ export default function App() {
             onNext={handleNextEra}
             onReplay={handleReplay}
             era={era}
-            eraName={currentEraName}
             decisions={decisionHistory}
             finalMoney={totalMoney}
-            startingMoney={startingMoney}
             livesLeft={livesLeft}
             mentorVerdict={mentorVerdict}
-            hasNextEra={era === "goldRush"}
           />
         )
 

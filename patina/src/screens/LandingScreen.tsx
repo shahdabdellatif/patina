@@ -107,6 +107,7 @@ const LandingScreen = ({ onStart }: Props) => (
       }}>
         Begin Journey <ArrowRight size={18} strokeWidth={2.5} />
       </button>
+    
 
       {/* Era chips */}
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
